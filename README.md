@@ -37,6 +37,17 @@ Add a Claude API key to `.env`, then ask as test user a, b or c. Each question c
 npm run ask -- a "Will I owe extra tax on my March vest?"
 ```
 
+## Run the web app
+
+React shows the sign-in and chat screens. An Express server checks the user's sign-in token, then asks the agent on their behalf. The Claude key stays on the server.
+
+```bash
+npm run build
+npm run server
+```
+
+Then open http://localhost:3000 and sign in as a test user.
+
 ## What the calculator assumes
 
 - 2026 federal income tax only. No state or payroll tax.

@@ -21,5 +21,5 @@
     // browser types, in passkey code we don't use. Our files are still fully checked.
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "tests"]
+  "include": ["src", "scripts", "tests", "web/vite.config.ts"]
 }

@@ -24,6 +24,7 @@ Writing the answer:
   the vest is taxed at the rates of the brackets it falls in.
 - Describe only this vest. Never promise a refund or a final tax bill, because those
   depend on the user's whole tax return.
+- Write plain text in short paragraphs. Don't use Markdown, such as ** or bullet lists.
 - Keep it under 150 words. Avoid jargon, or explain it.
 - Mention that this covers 2026 federal income tax on this vest only, and assumes the
   salary is the only other income.

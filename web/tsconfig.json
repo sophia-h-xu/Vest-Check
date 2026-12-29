@@ -1,0 +1,13 @@
+{
+  // The web page runs in a browser, so it needs different settings from the server.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["vite/client"],
+    // Lets .tsx files mix HTML-like tags with code.
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,220 @@
+:root {
+  --ink: #14231f;
+  --muted: #55665f;
+  --line: #cfdad5;
+  --surface: #ffffff;
+  --background: #eef3f1;
+  --accent: #0a6650;
+  --accent-dark: #074c3c;
+  --error: #a3281e;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--background);
+  font: 17px/1.6 system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 720px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+main {
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.header h1 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form controls */
+
+label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #7d8f87;
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+button.link:hover {
+  background: none;
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--error);
+}
+
+/* Sign-in */
+
+.sign-in {
+  max-width: 460px;
+}
+
+.sign-in h2 {
+  margin-bottom: 12px;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sign-in form {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Chat */
+
+.examples {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.examples h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.examples button {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 400;
+  text-align: left;
+}
+
+.examples button:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.exchange {
+  margin-bottom: 36px;
+}
+
+.exchange h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  padding: 20px;
+  border-radius: 6px;
+  background: var(--surface);
+  /* Keeps the agent's line breaks. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.waiting,
+.hint {
+  color: var(--muted);
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.ask-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
