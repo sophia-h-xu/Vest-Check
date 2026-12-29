@@ -27,6 +27,16 @@ npm run seed
 npm run test:db
 ```
 
+## Ask the agent
+
+A Claude model, run by Mastra, answers questions with two tools. `getHousehold` reads the signed-in user's data, and `calculateShortfall` runs the calculator. Neither accepts a user or household ID, and the AI never does the math.
+
+Add a Claude API key to `.env`, then ask as test user a, b or c. Each question costs a fraction of a cent.
+
+```bash
+npm run ask -- a "Will I owe extra tax on my March vest?"
+```
+
 ## What the calculator assumes
 
 - 2026 federal income tax only. No state or payroll tax.
