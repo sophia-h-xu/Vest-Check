@@ -198,9 +198,96 @@ button.link:hover {
   padding: 20px;
   border-radius: 6px;
   background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.answer-text {
   /* Keeps the agent's line breaks. */
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+}
+
+/* Stops a period after an amount from dropping onto its own line. */
+.keep-together {
+  white-space: nowrap;
+}
+
+button.amount {
+  min-height: 0;
+  padding: 1px 3px;
+  border: 0;
+  border-bottom: 2px dotted var(--accent);
+  border-radius: 3px 3px 0 0;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
+}
+
+button.amount:hover {
+  background: var(--background);
+}
+
+button.amount[aria-expanded="true"] {
+  border-bottom-style: solid;
+  background: var(--background);
+}
+
+.amount-hint {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.explanations {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.explanation + .explanation {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.exchange h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.inputs {
+  margin: 0 0 12px;
+}
+
+.inputs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.inputs dt {
+  color: var(--muted);
+}
+
+.inputs dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--background);
+  font-variant-numeric: tabular-nums;
+}
+
+.sources {
+  color: var(--muted);
+}
+
+.sources a {
+  color: var(--accent);
 }
 
 .waiting,
@@ -217,4 +304,111 @@ button.link:hover {
   display: flex;
   gap: 10px;
   margin-top: 6px;
+}
+
+/* Switching between Ask and History */
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin: -16px 0 32px;
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.tabs button:hover {
+  background: none;
+  color: var(--accent-dark);
+}
+
+.tabs button[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+/* History */
+
+.page-title {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.page-intro {
+  margin: 4px 0 28px;
+  color: var(--muted);
+}
+
+.entry {
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: 6px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.entry-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.outcome {
+  font-weight: 600;
+}
+
+.outcome.shown {
+  color: var(--accent);
+}
+
+.outcome.blocked,
+.outcome.error,
+.unverified {
+  color: var(--error);
+}
+
+.unverified {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.entry details {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.entry summary {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-call h4 {
+  margin: 14px 0 6px;
+}
+
+.tool-call pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--background);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
 }

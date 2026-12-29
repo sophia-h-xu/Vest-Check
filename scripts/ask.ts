@@ -11,11 +11,13 @@ if (!user || !["a", "b", "c"].includes(user) || !question) {
 requireEnv("ANTHROPIC_API_KEY");
 
 const client = await signIn(`user-${user}@example.com`, requireEnv("TEST_USER_PASSWORD"));
-const { answer, toolCalls, usage } = await askQuestion(client, question);
+const { answer, draft, check, toolCalls, usage } = await askQuestion(client, question);
 
 for (const { name, input } of toolCalls) {
   console.log(`[tool] ${name}(${JSON.stringify(input)})`);
 }
 console.log(`\n${answer}\n`);
+console.log(check.passed ? "[check] passed" : `[check] BLOCKED: ${check.unverified.join(", ")}`);
+if (!check.passed) console.log(`[draft, never shown to users]\n${draft}\n`);
 console.log("Educational demo, not tax advice.");
 console.log(`[usage] ${usage.inputTokens} input tokens, ${usage.outputTokens} output tokens`);

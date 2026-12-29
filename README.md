@@ -18,7 +18,7 @@ npm run typecheck
 
 Three made-up households live in Supabase. Row Level Security lets each signed-in user read only their own.
 
-1. Create a Supabase project and run the SQL file in `supabase/migrations` in its SQL Editor.
+1. Create a Supabase project and run the SQL files in `supabase/migrations` in its SQL Editor, oldest first.
 2. Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 3. Add the test users, then check the access rules:
 
@@ -47,6 +47,14 @@ npm run server
 ```
 
 Then open http://localhost:3000 and sign in as a test user.
+
+## How answers are checked
+
+- **Number check:** before an answer is shown, code compares every dollar amount in it with the tool results. If any amount doesn't match, the whole answer is blocked. It can't tell when a correct number is described wrongly, or catch a small number written without a dollar sign.
+- **Clickable numbers:** selecting an amount shows its inputs, formula and source. Code writes these, not the AI.
+- **Audit log:** every question sent to the agent is saved with its tool calls, results, answer and check. If saving fails, the answer isn't shown. The app can't change or delete entries. Entries are saved with the user's own permissions, so a technical user could add a false entry to their own log, but not to anyone else's.
+
+Users can see their own log under **History**. `npm run test:db` adds one test entry to user C's log each time.
 
 ## What the calculator assumes
 

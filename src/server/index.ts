@@ -2,6 +2,7 @@
 import path from "node:path";
 import express from "express";
 import { askQuestion } from "../agent/askQuestion.ts";
+import { readHistory } from "../db/auditLog.ts";
 import { clientForToken } from "../db/clientForToken.ts";
 import { requireEnv } from "../db/requireEnv.ts";
 import { createApp } from "./app.ts";
@@ -11,10 +12,7 @@ const PORT = 3000;
 // Stop now if a setting is missing, not when the first question arrives.
 ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "ANTHROPIC_API_KEY"].forEach(requireEnv);
 
-const app = createApp({
-  clientForToken,
-  askQuestion: async (client, question) => (await askQuestion(client, question)).answer,
-});
+const app = createApp({ clientForToken, askQuestion, readHistory });
 
 // Also send the web page, which "npm run build" puts in web/dist.
 app.use(express.static(path.join(import.meta.dirname, "../../web/dist")));

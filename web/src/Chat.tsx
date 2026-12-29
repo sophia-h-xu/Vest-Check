@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { askServer } from "./askServer.ts";
+import type { AnswerReply } from "../../src/shared/explanation.ts";
+import { Answer } from "./Answer.tsx";
+import { askServer } from "./callServer.ts";
 
 interface Exchange {
   question: string;
-  answer?: string;
+  reply?: AnswerReply;
   error?: string;
 }
 
@@ -17,9 +19,9 @@ export function Chat() {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [draft, setDraft] = useState("");
 
-  // The last question has no answer or error until the server replies.
+  // The last question has no reply or error until the server replies.
   const last = exchanges.at(-1);
-  const isWaiting = last !== undefined && !last.answer && !last.error;
+  const isWaiting = last !== undefined && !last.reply && !last.error;
 
   async function ask(question: string) {
     setDraft("");
@@ -27,7 +29,7 @@ export function Chat() {
 
     let result: Exchange;
     try {
-      result = { question, answer: await askServer(question) };
+      result = { question, reply: await askServer(question) };
     } catch (error) {
       const message = error instanceof Error ? error.message : "Something went wrong.";
       result = { question, error: message };
@@ -59,9 +61,9 @@ export function Chat() {
         {exchanges.map((exchange, index) => (
           <article key={index} className="exchange">
             <h2>{exchange.question}</h2>
-            {exchange.answer && <p className="answer">{exchange.answer}</p>}
+            {exchange.reply && <Answer reply={exchange.reply} />}
             {exchange.error && <p className="error">{exchange.error}</p>}
-            {!exchange.answer && !exchange.error && (
+            {!exchange.reply && !exchange.error && (
               <p className="waiting">Looking up your vest and running the numbers…</p>
             )}
           </article>

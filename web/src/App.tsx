@@ -1,6 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { Chat } from "./Chat.tsx";
+import { History } from "./History.tsx";
 import { SignIn } from "./SignIn.tsx";
 import { supabase } from "./supabase.ts";
 
@@ -32,8 +33,8 @@ export function App() {
 
       <main>
         {session === null && <SignIn />}
-        {/* A new key gives each user a fresh chat, so answers never carry over. */}
-        {session && <Chat key={session.user.id} />}
+        {/* A new key gives each user a fresh start, so answers never carry over. */}
+        {session && <SignedIn key={session.user.id} />}
       </main>
 
       <footer className="footer">
@@ -41,5 +42,33 @@ export function App() {
         federal income tax only.
       </footer>
     </div>
+  );
+}
+
+/** What a signed-in user sees: the chat, or their history. */
+function SignedIn() {
+  const [view, setView] = useState<"ask" | "history">("ask");
+
+  return (
+    <>
+      <nav className="tabs" aria-label="Pages">
+        <button type="button" aria-current={view === "ask" && "page"} onClick={() => setView("ask")}>
+          Ask
+        </button>
+        <button
+          type="button"
+          aria-current={view === "history" && "page"}
+          onClick={() => setView("history")}
+        >
+          History
+        </button>
+      </nav>
+
+      {/* Hiding the chat instead of removing it keeps its answers on the page. */}
+      <div hidden={view !== "ask"}>
+        <Chat />
+      </div>
+      {view === "history" && <History />}
+    </>
   );
 }

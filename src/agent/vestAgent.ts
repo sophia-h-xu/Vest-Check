@@ -16,6 +16,8 @@ Getting the numbers:
 - Copy every dollar amount exactly as a tool returned it, including the cents.
 - Never calculate, round, add up or estimate an amount yourself. If the tools don't
   provide a number, say you don't have it.
+- Never repeat an amount from the user's question. Say "that salary" or "that amount",
+  because the app blocks any amount that didn't come from a tool.
 - If a tool returns an error, explain it in plain English.
 
 Writing the answer:

@@ -5,6 +5,29 @@ import { TAX_YEAR_2026, type FilingStatus } from "../calculator/taxYear2026.ts";
 import type { Household } from "../db/getHousehold.ts";
 import { formatMoney } from "./formatMoney.ts";
 
+/** What getHousehold returns. Amounts are text, such as "$380,000.00". */
+export interface HouseholdResult {
+  name: string;
+  filingStatus: string;
+  salary: string;
+  vests: { vestDate: string; value: string }[];
+}
+
+/** What calculateShortfall returns. */
+export interface ShortfallResult {
+  taxYear: number;
+  vestDate: string;
+  vestValue: string;
+  taxableIncomeBeforeVest: string;
+  taxableIncomeAfterVest: string;
+  brackets: { rate: string; amountTaxed: string; tax: string }[];
+  federalTaxOnVest: string;
+  withheldAt22Percent: string;
+  outcome: "owes more tax" | "too much was withheld" | "withholding was exact";
+  /** Always positive. "outcome" says which way it goes. */
+  difference: string;
+}
+
 const FILING_STATUS_TEXT: Record<FilingStatus, string> = {
   single: "single",
   marriedFilingJointly: "married filing jointly",
@@ -36,7 +59,7 @@ export function createVestTools(readHousehold: () => Promise<Household | null>) 
           vestDate: vest.vestDate,
           value: formatMoney(vest.valueCents),
         })),
-      };
+      } satisfies HouseholdResult;
     },
   });
 
@@ -80,16 +103,15 @@ export function createVestTools(readHousehold: () => Promise<Household | null>) 
         federalTaxOnVest: formatMoney(result.federalTaxCents),
         withheldAt22Percent: formatMoney(result.withheldCents),
         outcome: describeOutcome(result.shortfallCents),
-        // Always positive. "outcome" says which way it goes.
         difference: formatMoney(Math.abs(result.shortfallCents)),
-      };
+      } satisfies ShortfallResult;
     },
   });
 
   return { getHousehold, calculateShortfall };
 }
 
-function describeOutcome(shortfallCents: number): string {
+function describeOutcome(shortfallCents: number): ShortfallResult["outcome"] {
   if (shortfallCents > 0) return "owes more tax";
   if (shortfallCents < 0) return "too much was withheld";
   return "withholding was exact";
