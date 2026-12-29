@@ -1,0 +1,25 @@
+{
+  "name": "vest-check",
+  "version": "0.1.0",
+  "description": "Educational demo, not tax advice: estimates the federal withholding shortfall on an RSU vest.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "test": "vitest run --exclude \"tests/db/**\"",
+    "test:watch": "vitest",
+    "typecheck": "tsc",
+    "test:db": "node --env-file=.env node_modules/vitest/vitest.mjs run tests/db",
+    "seed": "node --env-file=.env scripts/seed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

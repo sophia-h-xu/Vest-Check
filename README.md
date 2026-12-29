@@ -1,0 +1,37 @@
+# Vest Check
+
+> **Educational demo, not tax advice.** Uses made-up data only.
+
+Estimates whether the flat 22% federal withholding on an RSU vest covers the federal income tax on it.
+
+## Setup
+
+Requires Node.js 22.18+ (22.x), 24.x, or 26+.
+
+```bash
+npm ci
+npm test
+npm run typecheck
+```
+
+## Database
+
+Three made-up households live in Supabase. Row Level Security lets each signed-in user read only their own.
+
+1. Create a Supabase project and run the SQL file in `supabase/migrations` in its SQL Editor.
+2. Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
+3. Add the test users, then check the access rules:
+
+```bash
+npm run seed
+npm run test:db
+```
+
+## What the calculator assumes
+
+- 2026 federal income tax only. No state or payroll tax.
+- Salary and this one vest are the only income, with the standard deduction and no credits.
+- Salary withholding is already correct, so the shortfall covers the vest only.
+- The employer withholds a flat 22%. The IRS limit for that rate is $1,000,000 of supplemental pay per employer per calendar year. The calculator rejects a single vest over the limit, but can't see bonuses or earlier vests that also count toward it.
+
+The IRS figures and their sources are in [`src/calculator/taxYear2026.ts`](src/calculator/taxYear2026.ts).

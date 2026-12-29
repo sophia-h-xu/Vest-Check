@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    // Use Node.js's own module rules. Node runs our code, not a browser.
+    "module": "nodenext",
+    "target": "es2023",
+    "types": ["node"],
+
+    // Only check types; write no JavaScript files. Vitest runs the .ts files directly.
+    "noEmit": true,
+    // Lets us write import "./file.ts", the file's real name. Requires noEmit.
+    "allowImportingTsExtensions": true,
+    // Type-only imports must say "import type", so it's clear what exists at runtime.
+    "verbatimModuleSyntax": true,
+
+    // Strict checking, including null checks and no implicit "any".
+    "strict": true,
+    // list[i] might be undefined, so make us handle that case.
+    "noUncheckedIndexedAccess": true,
+
+    // Don't check libraries' own type files. Supabase's clash with TypeScript 7's
+    // browser types, in passkey code we don't use. Our files are still fully checked.
+    "skipLibCheck": true
+  },
+  "include": ["src", "scripts", "tests"]
+}

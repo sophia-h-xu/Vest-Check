@@ -1,0 +1,14 @@
+# Dependencies (recreated by npm ci)
+node_modules/
+
+# Secrets: ignore every .env file except the example
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+coverage/
+
+# macOS
+.DS_Store
